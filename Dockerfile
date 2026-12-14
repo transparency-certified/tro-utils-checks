@@ -3,16 +3,23 @@ FROM cirss/repro-parent:latest
 # Link the image to its repository on GitHub.
 LABEL org.opencontainers.image.source=https://github.com/transparency-certified/tro-utils-checks
 
-# Install Python, for tro-utils and the jsonschema validator; libmagic, to name artifacts' types;
-# GnuPG, to sign; faketime, to fix the clock while candidates are made; xz-utils, to unpack Node.
+# Install Python, for the jsonschema validator; libmagic, to name artifacts' types; GnuPG, to sign;
+# faketime, to fix the clock while candidates are made; xz-utils, to unpack Node.
 RUN apt-get update && \
 	apt-get install -y python3 python3-pip libmagic1 gnupg faketime xz-utils
+
+# Install uv, to give tro-utils a Python of its own. tro-utils requires Python 3.12 or later, which
+# the Ubuntu 22.04 under the parent image does not package, and the jsonschema validator stays on
+# the system's Python. uv is pinned because the release of Python 3.12 it installs depends on it.
+COPY --from=ghcr.io/astral-sh/uv:0.13.15 /uv /usr/local/bin/uv
+ENV UV_PYTHON_INSTALL_DIR=/opt/uv/python UV_TOOL_DIR=/opt/uv/tools UV_TOOL_BIN_DIR=/usr/local/bin
 
 # Install a pinned version of tro-utils so candidates change when the pin is moved. This line is
 # the one place the version is named: the workflows read it from here, and moving it is the whole
 # of a version bump, since CI remakes the candidates and the reports from it.
 ARG TRO_UTILS_VERSION=0.5.2
-RUN pip3 install tro-utils==${TRO_UTILS_VERSION}
+RUN UV_NO_CACHE=1 uv tool install --python 3.12 tro-utils==${TRO_UTILS_VERSION} && \
+	chmod -R a+rX /opt/uv
 
 # Install Node for running tro-checks.
 ENV NODE_VERSION=22.11.0
