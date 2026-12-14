@@ -13,9 +13,7 @@
         "schema:CreativeWork"
       ],
       "schema:creator": {
-        "@id": "https://w3id.org/trace/tro-utils#unidentified-trs",
-        "@type": "schema:Organization",
-        "schema:name": "TRO utils"
+        "@id": "https://w3id.org/trace/tro-utils#unidentified-trs"
       },
       "schema:dateCreated": "2026-10-07T12:00:00+00:00",
       "schema:description": "Some description",
@@ -23,7 +21,7 @@
       "trov:createdWith": {
         "@type": "schema:SoftwareApplication",
         "schema:name": "tro-utils",
-        "schema:softwareVersion": "0.5.2"
+        "schema:softwareVersion": "0.7.0"
       },
       "trov:hasArrangement": [
         {
