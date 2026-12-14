@@ -13,9 +13,7 @@
         "schema:CreativeWork"
       ],
       "schema:creator": {
-        "@id": "http://127.0.0.1/",
-        "@type": "schema:Organization",
-        "schema:name": "shakuras"
+        "@id": "http://127.0.0.1/"
       },
       "schema:dateCreated": "2026-10-07T12:00:00+00:00",
       "schema:description": "Some description",
@@ -23,7 +21,7 @@
       "trov:createdWith": {
         "@type": "schema:SoftwareApplication",
         "schema:name": "tro-utils",
-        "schema:softwareVersion": "0.5.2"
+        "schema:softwareVersion": "0.7.0"
       },
       "trov:hasArrangement": [
         {
@@ -369,6 +367,9 @@
           }
         }
       ],
+      "trov:signingMechanism": {
+        "@id": "trov:GPGSigning"
+      },
       "trov:vocabularyVersion": "0.1",
       "trov:wasAssembledBy": {
         "@id": "http://127.0.0.1/",
