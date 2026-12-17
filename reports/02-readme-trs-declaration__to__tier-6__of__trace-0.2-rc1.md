@@ -1,0 +1,204 @@
+# Report on `02-readme-trs-declaration.jsonld` at version `trace-0.2-rc1`
+
+This report was written by `tro-checks`, which checks a TRO declaration against the requirements of the TRACE Specification.
+
+Made by `tro-utils` with `readme-trs-declaration.jsonld` representing a TRS that can record internet access and provide internet isolation. Describes two performances: a download of a data file and an analysis of it; and three arrangements. The download claims its internet access was recorded; the analysis claims it was isolated from the internet. Not signed, so at `trace-main` and `trace-0.2-rc1`, under which a standalone TRO names the mechanism that signed it, it targets no more than `DEFINES-TRS`.
+
+This candidate is expected to satisfy [`Tier 6 - DEFINES-TRS`](#tier-6-defines-trs) at version `trace-0.2-rc1`. The candidate does not meet one of the expectations in [`Tier 4 - TROV-TERMS-AND-VALUES-VALID`](#tier-4-trov-terms-and-values-valid). A further 37 expectations were not assessed, because a tier below them, or an expectation they require, was not met.
+
+The sections below give the status of each tier, then the status of each expectation, then, for each expectation not met, what was found, where in the candidate, and why it does not meet the expectation.
+
+## Candidate Information
+
+<table>
+<thead>
+<tr><th align="left"></th><th align="left"></th><th align="left">Declared by</th></tr>
+</thead>
+<tbody>
+<tr><td>Candidate</td><td nowrap><samp>02-readme-trs-declaration.jsonld</samp></td><td></td></tr>
+<tr><td>Created&nbsp;with</td><td><code>tro-utils 0.7.0</code></td><td>the candidate</td></tr>
+<tr><td>Description</td><td>Made by <code>tro-utils</code> with <code>readme-trs-declaration.jsonld</code> representing a TRS that can record internet access and provide internet isolation. Describes two performances: a download of a data file and an analysis of it; and three arrangements. The download claims its internet access was recorded; the analysis claims it was isolated from the internet. Not signed, so at <code>trace-main</code> and <code>trace-0.2-rc1</code>, under which a standalone TRO names the mechanism that signed it, it targets no more than <code>DEFINES-TRS</code>.</td><td>the candidate manifest</td></tr>
+<tr><td>Target&nbsp;version</td><td><samp>trace&#8209;0.2&#8209;rc1</samp></td><td>the candidate manifest</td></tr>
+<tr><td>Target&nbsp;tier</td><td><samp>Tier&nbsp;6&nbsp;&#8209;&nbsp;DEFINES&#8209;TRS</samp></td><td>the candidate manifest</td></tr>
+</tbody>
+</table>
+
+## Tier Assessments
+
+<table>
+<thead>
+<tr><th align="left">Tier</th><th align="left">Description</th><th align="left">Status</th></tr>
+</thead>
+<tbody>
+<tr><td><a href="#tier-1-safe-json"><samp>Tier&nbsp;1&nbsp;&#8209;&nbsp;SAFE&#8209;JSON</samp></a></td><td>JSON that every supported parser reads the same way</td><td>✅&nbsp;met</td></tr>
+<tr><td><a href="#tier-2-safe-json-ld"><samp>Tier&nbsp;2&nbsp;&#8209;&nbsp;SAFE&#8209;JSON&#8209;LD</samp></a></td><td>JSON-LD that uses only those constructs our supported JSON-LD processors handle consistently, and whose interpretation depends on nothing outside the file</td><td>✅&nbsp;met</td></tr>
+<tr><td><a href="#tier-3-trace-permissible-json-ld"><samp>Tier&nbsp;3&nbsp;&#8209;&nbsp;TRACE&#8209;PERMISSIBLE&#8209;JSON&#8209;LD</samp></a></td><td>JSON-LD that avoids constructs and practices TRACE disallows</td><td>✅&nbsp;met</td></tr>
+<tr><td><a href="#tier-4-trov-terms-and-values-valid"><samp>Tier&nbsp;4&nbsp;&#8209;&nbsp;TROV&#8209;TERMS&#8209;AND&#8209;VALUES&#8209;VALID</samp></a></td><td>JSON-LD whose TROV terms are ones TROV defines, under the prefix and version it declares, and whose literal values and references to TROV's own terms are written in the forms TRACE requires</td><td>❌&nbsp;not&nbsp;met</td></tr>
+<tr><td><a href="#tier-5-trov-relationships-valid"><samp>Tier&nbsp;5&nbsp;&#8209;&nbsp;TROV&#8209;RELATIONSHIPS&#8209;VALID</samp></a></td><td>JSON-LD in which each TROV property links a subject and a value of the classes TROV gives it</td><td>❌&nbsp;not&nbsp;met</td></tr>
+<tr><td><a href="#tier-6-defines-trs"><samp>Tier&nbsp;6&nbsp;&#8209;&nbsp;DEFINES&#8209;TRS</samp></a></td><td>JSON-LD that defines a Trusted Research System, identified by an absolute IRI</td><td>❌&nbsp;not&nbsp;met</td></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><td><em><a href="#tier-7-standalone-tro"><samp>Tier&nbsp;7&nbsp;&#8209;&nbsp;STANDALONE&#8209;TRO</samp></a></em></td><td><em>A TRO declaration with the structure the TRACE Specification requires, whose references resolve within it</em></td><td><em>not&nbsp;claimed</em></td></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><td><em><a href="#tier-8-linkable-tro"><samp>Tier&nbsp;8&nbsp;&#8209;&nbsp;LINKABLE&#8209;TRO</samp></a></em></td><td><em>A TRO declaration whose element identifiers cannot collide with those in another TRO</em></td><td><em>not&nbsp;claimed</em></td></tr>
+</tbody>
+</table>
+
+## Expectation Findings by Tier
+
+<table>
+<tbody>
+<tr><th colspan="3" align="left"><br><a id="tier-1-safe-json"></a><samp>Tier&nbsp;1&nbsp;&#8209;&nbsp;SAFE&#8209;JSON</samp>&nbsp;&nbsp;✅&nbsp;met</th></tr>
+<tr><th align="left">Expectation</th><th align="left">Summary</th><th align="left">Status</th></tr>
+<tr><td nowrap><samp>utf8-encoded</samp></td><td>The candidate is UTF-8</td><td>✅&nbsp;met</td></tr>
+<tr><td nowrap><samp>json-parses</samp></td><td>The candidate parses as JSON without errors</td><td>✅&nbsp;met</td></tr>
+<tr><td nowrap><samp>unicode-escapes-spell-whole-characters</samp></td><td>Every <code>\u</code> escape spells a whole Unicode character</td><td>✅&nbsp;met</td></tr>
+<tr><td nowrap><samp>duplicate-member-names-absent</samp></td><td>No object repeats a member name</td><td>✅&nbsp;met</td></tr>
+<tr><td nowrap><samp>numbers-within-range</samp></td><td>Every number fits a double; every integer is exact</td><td>✅&nbsp;met</td></tr>
+</tbody>
+<tbody>
+<tr><th colspan="3" align="left"><br><a id="tier-2-safe-json-ld"></a><samp>Tier&nbsp;2&nbsp;&#8209;&nbsp;SAFE&#8209;JSON&#8209;LD</samp>&nbsp;&nbsp;✅&nbsp;met</th></tr>
+<tr><th align="left">Expectation</th><th align="left">Summary</th><th align="left">Status</th></tr>
+<tr><td nowrap><samp>context-at-root-only</samp></td><td>The file's only <code>@context</code> is at its top</td><td>✅&nbsp;met</td></tr>
+<tr><td nowrap><samp>remote-contexts-absent</samp></td><td>The <code>@context</code> never refers by web address to a context kept elsewhere</td><td>✅&nbsp;met</td></tr>
+<tr><td nowrap><samp>context-object-array-or-null</samp></td><td>The <code>@context</code>, if present, is an object, an array of objects, or <code>null</code></td><td>✅&nbsp;met</td></tr>
+<tr><td nowrap><samp>context-containers-absent</samp></td><td>The <code>@context</code> never uses <code>@container</code> to tell a reader to interpret a property's array values as something other than individual values</td><td>✅&nbsp;met</td></tr>
+<tr><td nowrap><samp>context-vocab-absent</samp></td><td>The <code>@context</code> never uses <code>@vocab</code> to tell a reader to interpret a name written without a prefix as a term of some vocabulary</td><td>✅&nbsp;met</td></tr>
+<tr><td nowrap><samp>context-protected-absent</samp></td><td>The <code>@context</code> never uses <code>@protected</code> to lock its entries against redefinition by a later context</td><td>✅&nbsp;met</td></tr>
+<tr><td nowrap><samp>context-propagate-absent</samp></td><td>The <code>@context</code> never uses <code>@propagate</code> to limit which objects it applies to</td><td>✅&nbsp;met</td></tr>
+<tr><td nowrap><samp>context-import-absent</samp></td><td>The <code>@context</code> never uses <code>@import</code> to pull in entries from another context at a web address</td><td>✅&nbsp;met</td></tr>
+<tr><td nowrap><samp>context-id-coercion-absent</samp></td><td>The <code>@context</code> never uses <code>"@type": "@id"</code> to tell a reader to interpret a property's bare-string <code>&lt;value&gt;</code> as <code>{ "@id": &lt;value&gt; }</code></td><td>✅&nbsp;met</td></tr>
+<tr><td nowrap><samp>graph-at-root-only</samp></td><td><code>@graph</code> appears only at the root</td><td>✅&nbsp;met</td></tr>
+<tr><td nowrap><samp>graph-object-or-array</samp></td><td>The <code>@graph</code>, if present, is an object or an array of objects</td><td>✅&nbsp;met</td></tr>
+<tr><td nowrap><samp>ids-and-types-strings</samp></td><td>Every <code>@id</code> is a string; every <code>@type</code> a string or an array of strings</td><td>✅&nbsp;met</td></tr>
+<tr><td nowrap><samp>id-segments-portable</samp></td><td>Every segment of a relative <code>@id</code> is a portable name: letters, digits, dots, hyphens and underscores, beginning and ending with a letter or digit</td><td>✅&nbsp;met</td></tr>
+</tbody>
+<tbody>
+<tr><th colspan="3" align="left"><br><a id="tier-3-trace-permissible-json-ld"></a><samp>Tier&nbsp;3&nbsp;&#8209;&nbsp;TRACE&#8209;PERMISSIBLE&#8209;JSON&#8209;LD</samp>&nbsp;&nbsp;✅&nbsp;met</th></tr>
+<tr><th align="left">Expectation</th><th align="left">Summary</th><th align="left">Status</th></tr>
+<tr><td nowrap><samp>root-context-and-graph-only</samp></td><td>The file is a JSON object whose top level holds no member other than <code>@context</code> and <code>@graph</code></td><td>✅&nbsp;met</td></tr>
+<tr><td nowrap><samp>composite-contexts-absent</samp></td><td>The <code>@context</code> is never composed from several parts</td><td>✅&nbsp;met</td></tr>
+<tr><td nowrap><samp>disallowed-node-keywords-absent</samp></td><td>Apart from the <code>@context</code> and its contents, the only keywords in the file are <code>@graph</code>, <code>@id</code> and <code>@type</code></td><td>✅&nbsp;met</td></tr>
+<tr><td nowrap><samp>disallowed-context-keywords-absent</samp></td><td><code>@base</code> is the only keyword at the top level of the <code>@context</code></td><td>✅&nbsp;met</td></tr>
+<tr><td nowrap><samp>base-web-scheme</samp></td><td>The <code>@base</code>, if any, uses the <code>https</code> or <code>http</code> scheme</td><td>✅&nbsp;met</td></tr>
+<tr><td nowrap><samp>base-simple-url</samp></td><td>The <code>@base</code>, if any, is a simple URL. It names a host, has a path of portable names, uses only URL characters, and ends in <code>/</code>. It has no user info, dot segments, query or fragment</td><td>✅&nbsp;met</td></tr>
+<tr><td nowrap><samp>prefix-namespaces-terminated</samp></td><td>Every prefix maps to an absolute IRI ending in <code>#</code> or <code>/</code></td><td>✅&nbsp;met</td></tr>
+<tr><td nowrap><samp>context-aliases-absent</samp></td><td>The <code>@context</code> never defines aliases for property names</td><td>✅&nbsp;met</td></tr>
+<tr><td nowrap><samp>context-prefixes-and-base-only</samp></td><td>Every member of the <code>@context</code> other than <code>@base</code> maps a prefix to a namespace IRI</td><td>✅&nbsp;met</td></tr>
+<tr><td nowrap><samp>types-prefixed-or-absolute</samp></td><td>Every <code>@type</code> value is a prefixed or absolute IRI</td><td>✅&nbsp;met</td></tr>
+<tr><td nowrap><samp>member-name-expands-to-iri</samp></td><td>A member name is a keyword or expands to an IRI</td><td>✅&nbsp;met</td></tr>
+<tr><td nowrap><samp>member-prefix-defined</samp></td><td>A compact member name uses a prefix the <code>@context</code> defines</td><td>✅&nbsp;met</td></tr>
+<tr><td nowrap><samp>value-not-null</samp></td><td>A member value is not <code>null</code></td><td>✅&nbsp;met</td></tr>
+<tr><td nowrap><samp>array-value-not-repeated</samp></td><td>An array contains each value once</td><td>✅&nbsp;met</td></tr>
+<tr><td nowrap><samp>node-defined-once</samp></td><td>A node with an <code>@id</code> is defined in one place</td><td>✅&nbsp;met</td></tr>
+<tr><td nowrap><samp>triples-match-member-values</samp></td><td>No member value is lost or merged when the TRO is read as RDF</td><td>✅&nbsp;met</td></tr>
+</tbody>
+<tbody>
+<tr><th colspan="3" align="left"><br><a id="tier-4-trov-terms-and-values-valid"></a><samp>Tier&nbsp;4&nbsp;&#8209;&nbsp;TROV&#8209;TERMS&#8209;AND&#8209;VALUES&#8209;VALID</samp>&nbsp;&nbsp;❌&nbsp;not&nbsp;met</th></tr>
+<tr><th align="left">Expectation</th><th align="left">Summary</th><th align="left">Status</th></tr>
+<tr><td nowrap><samp>context-and-nonempty-graph-present</samp></td><td>The file has a non-null <code>@context</code> and an <code>@graph</code> holding at least one node</td><td>✅&nbsp;met</td></tr>
+<tr><td nowrap><a href="#unmet-expectation-core-prefixes-pinned"><samp>core-prefixes-pinned</samp></a></td><td><code>trov</code> is declared and is the only prefix for a TROV namespace; <code>rdf</code>, <code>rdfs</code> and <code>schema</code> prefixes, if declared, are the standard ones</td><td>❌&nbsp;not&nbsp;met</td></tr>
+<tr><td nowrap><samp>trov-terms-known</samp></td><td>Every term with the <code>trov:</code> prefix is one TROV defines</td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>trov-version-known</samp></td><td>The TRO declares, in <code>trov:vocabularyVersion</code>, a known version of TROV</td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>trov-version-matches-prefix</samp></td><td>The TRO's <code>trov:vocabularyVersion</code> names the TROV version whose namespace the <code>trov</code> prefix maps to</td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>trov-capabilities-predefined</samp></td><td>A capability's <code>trov:</code> type is one TROV predefines</td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>trov-performance-attributes-predefined</samp></td><td>A performance attribute's <code>trov:</code> type is one TROV predefines</td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>trov-tro-attributes-predefined</samp></td><td>A TRO attribute's <code>trov:</code> type is one TROV predefines</td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>custom-terms-not-trov</samp></td><td>Every <code>trov:customTerm</code> entry declares a term outside the TROV namespace</td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>custom-term-superclasses-extensible</samp></td><td>Every custom term extends <code>trov:TRSCapabilityType</code> or <code>trov:TRPAttributeType</code></td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>trov-signing-mechanisms-predefined</samp></td><td>A signing mechanism is identified by reference, and a <code>trov:</code> one is one TROV predefines</td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>hash-algorithms-permitted</samp></td><td>Every hash names an algorithm TRACE permits</td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>hash-values-correct-form</samp></td><td>Every hash value is lowercase hexadecimal of the length its algorithm produces</td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>hash-key-id-only-if-keyed</samp></td><td>A hash has a <code>trov:hashKeyId</code> only if its algorithm is keyed</td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>mime-types-two-part</samp></td><td>Every artifact's <code>trov:mimeType</code> is a string of the form <code>type/subtype</code></td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>times-iso-8601</samp></td><td>Every <code>trov:startedAtTime</code> and <code>trov:endedAtTime</code> is an ISO 8601 date-time; the TRO's <code>schema:dateCreated</code>, if present, an ISO 8601 date or date-time</td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>times-zoned</samp></td><td>Every <code>trov:startedAtTime</code> and <code>trov:endedAtTime</code>, and the TRO's <code>schema:dateCreated</code> if it gives a time, has a time zone</td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>tro-name-description-text</samp></td><td>The TRO's <code>schema:name</code> and <code>schema:description</code>, if present, are Text: a string or an array of strings</td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>creators-person-or-organization</samp></td><td>The TRO's <code>schema:creator</code>, if present, is a node typed <code>schema:Person</code> or <code>schema:Organization</code>, never a string</td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>singleton-property-not-in-array</samp></td><td>A property that can hold only one value is not written as an array</td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>multivalued-property-in-array</samp></td><td>A property that can hold several values is written as an array, even when it holds one</td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>path-object-is-string</samp></td><td>The value of a <code>trov:path</code> is a string</td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>public-key-object-is-string</samp></td><td>The value of a <code>trov:publicKey</code> is a string</td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>command-object-is-string</samp></td><td>The value of a <code>trov:command</code> is a string</td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>disclaimer-object-is-string</samp></td><td>The value of a <code>trov:disclaimer</code> is a string</td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>limitation-object-is-string</samp></td><td>The value of a <code>trov:limitation</code> is an array of strings</td><td>not&nbsp;assessed</td></tr>
+</tbody>
+<tbody>
+<tr><th colspan="3" align="left"><br><a id="tier-5-trov-relationships-valid"></a><samp>Tier&nbsp;5&nbsp;&#8209;&nbsp;TROV&#8209;RELATIONSHIPS&#8209;VALID</samp>&nbsp;&nbsp;❌&nbsp;not&nbsp;met</th></tr>
+<tr><th align="left">Expectation</th><th align="left">Summary</th><th align="left">Status</th></tr>
+<tr><td nowrap><samp>has-operating-procedure-subject-is-trs</samp></td><td>Only the TRS has a <code>trov:hasOperatingProcedure</code></td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>procedure-subject-is-trp</samp></td><td>Only a TRP has a <code>trov:procedure</code></td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>command-subject-is-trp</samp></td><td>Only a TRP has a <code>trov:command</code></td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>disclaimer-subject-is-trs</samp></td><td>Only the TRS has a <code>trov:disclaimer</code></td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>limitation-subject-is-trs</samp></td><td>Only the TRS has a <code>trov:limitation</code></td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>has-operating-procedure-object-is-operating-procedure</samp></td><td>The value of a <code>trov:hasOperatingProcedure</code> is an array of <code>trov:OperatingProcedure</code></td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>procedure-object-is-operating-procedure</samp></td><td>The value of a <code>trov:procedure</code> is a reference to a <code>trov:OperatingProcedure</code></td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>artifact-object-is-research-artifact</samp></td><td>The value of a <code>trov:artifact</code> is a reference to a <code>trov:ResearchArtifact</code></td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>performance-attribute-warranted-by-capability</samp></td><td>The value of a performance attribute's <code>trov:warrantedBy</code> is a reference to a TRS capability</td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>tro-attribute-warranted-by-capability-or-performance-attribute</samp></td><td>The value of a TRO attribute's <code>trov:warrantedBy</code> is a reference to a TRS capability or a performance attribute, or an array of such references</td><td>not&nbsp;assessed</td></tr>
+</tbody>
+<tbody>
+<tr><th colspan="3" align="left"><br><a id="tier-6-defines-trs"></a><samp>Tier&nbsp;6&nbsp;&#8209;&nbsp;DEFINES&#8209;TRS</samp>&nbsp;&nbsp;❌&nbsp;not&nbsp;met</th></tr>
+<tr><th align="left">Expectation</th><th align="left">Summary</th><th align="left">Status</th></tr>
+<tr><td nowrap><samp>trs-defined</samp></td><td>A TRS is defined, with an <code>@id</code>, at the top of the <code>@graph</code> or as the object of <code>trov:wasAssembledBy</code>, and nowhere else</td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>trs-id-web-url</samp></td><td>The TRS is identified by an <code>https</code> or <code>http</code> URL</td><td>not&nbsp;assessed</td></tr>
+<tr><td nowrap><samp>capability-ids-absolute</samp></td><td>Every capability is identified by an absolute or compact IRI</td><td>not&nbsp;assessed</td></tr>
+</tbody>
+<tbody>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><th colspan="3" align="left"><br><a id="tier-7-standalone-tro"></a><em><samp>Tier&nbsp;7&nbsp;&#8209;&nbsp;STANDALONE&#8209;TRO</samp>&nbsp;&nbsp;not&nbsp;claimed</em></th></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><th align="left">Expectation</th><th align="left">Summary</th><th align="left">Status</th></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><td nowrap><em><samp>tro-top-level-in-graph</samp></em></td><td><em>The TRO is a top-level member of the <code>@graph</code></em></td><td><em>not&nbsp;claimed</em></td></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><td nowrap><em><samp>trov-element-identified</samp></em></td><td><em>A TROV element has an <code>@id</code></em></td><td><em>not&nbsp;claimed</em></td></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><td nowrap><em><samp>trov-element-typed</samp></em></td><td><em>A TROV element has an <code>@type</code> that references its TROV class</em></td><td><em>not&nbsp;claimed</em></td></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><td nowrap><em><samp>tro-assembled-by-trs</samp></em></td><td><em>The value of the TRO's <code>trov:wasAssembledBy</code> is the TRS</em></td><td><em>not&nbsp;claimed</em></td></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><td nowrap><em><samp>trs-reference-resolves-to-definition</samp></em></td><td><em>A reference to the TRS by <code>@id</code> identifies the TRS the document defines</em></td><td><em>not&nbsp;claimed</em></td></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><td nowrap><em><samp>procedure-reference-resolves-to-definition</samp></em></td><td><em>A <code>trov:procedure</code> references an operating procedure the TRS declares</em></td><td><em>not&nbsp;claimed</em></td></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><td nowrap><em><samp>performance-attribute-warrants-absolute</samp></em></td><td><em>Every performance attribute refers to the capability warranting it by a compact or absolute IRI</em></td><td><em>not&nbsp;claimed</em></td></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><td nowrap><em><samp>tro-composition-present</samp></em></td><td><em>The TRO has a composition</em></td><td><em>not&nbsp;claimed</em></td></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><td nowrap><em><samp>tro-composition-single</samp></em></td><td><em>A <code>trov:hasComposition</code> is one object, not an array</em></td><td><em>not&nbsp;claimed</em></td></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><td nowrap><em><samp>composition-has-fingerprint</samp></em></td><td><em>The TRO's composition, if any, has one fingerprint, which has one hash</em></td><td><em>not&nbsp;claimed</em></td></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><td nowrap><em><samp>composition-identifies-artifacts</samp></em></td><td><em>The TRO's composition, if any, has a <code>trov:hasArtifact</code> array that contains at least one artifact</em></td><td><em>not&nbsp;claimed</em></td></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><td nowrap><em><samp>artifact-hashes-present</samp></em></td><td><em>Every artifact in the composition has a <code>trov:hash</code>: one hash, or an array that contains at least one</em></td><td><em>not&nbsp;claimed</em></td></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><td nowrap><em><samp>tro-arrangements-present</samp></em></td><td><em>The TRO has at least one arrangement, in a <code>trov:hasArrangement</code> array</em></td><td><em>not&nbsp;claimed</em></td></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><td nowrap><em><samp>artifact-location-has-path-and-artifact</samp></em></td><td><em>An artifact location has a <code>trov:path</code> and a <code>trov:artifact</code></em></td><td><em>not&nbsp;claimed</em></td></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><td nowrap><em><samp>performance-conducted-by-trs</samp></em></td><td><em>The value of a performance's <code>trov:wasConductedBy</code> is the TRS</em></td><td><em>not&nbsp;claimed</em></td></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><td nowrap><em><samp>binding-references-arrangement</samp></em></td><td><em>An arrangement binding has a <code>trov:arrangement</code> that references an arrangement</em></td><td><em>not&nbsp;claimed</em></td></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><td nowrap><em><samp>performance-attribute-warranted</samp></em></td><td><em>A performance attribute has a <code>trov:warrantedBy</code></em></td><td><em>not&nbsp;claimed</em></td></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><td nowrap><em><samp>tro-attribute-warranted</samp></em></td><td><em>A TRO attribute has a <code>trov:warrantedBy</code></em></td><td><em>not&nbsp;claimed</em></td></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><td nowrap><em><samp>custom-term-entry-identified</samp></em></td><td><em>A <code>trov:customTerm</code> entry has an <code>@id</code></em></td><td><em>not&nbsp;claimed</em></td></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><td nowrap><em><samp>custom-term-entry-has-superclass</samp></em></td><td><em>A <code>trov:customTerm</code> entry has an <code>rdfs:subClassOf</code> that references a superclass</em></td><td><em>not&nbsp;claimed</em></td></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><td nowrap><em><samp>created-with-single-tool</samp></em></td><td><em>The value of a <code>trov:createdWith</code> is one software tool, given as a node</em></td><td><em>not&nbsp;claimed</em></td></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><td nowrap><em><samp>trs-key-present-if-gpg-signed</samp></em></td><td><em>A TRO signed with <code>trov:GPGSigning</code> gives its TRS a <code>trov:publicKey</code></em></td><td><em>not&nbsp;claimed</em></td></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><td nowrap><em><samp>tro-signing-mechanism-present</samp></em></td><td><em>The TRO names its signing mechanism</em></td><td><em>not&nbsp;claimed</em></td></tr>
+</tbody>
+<tbody>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><th colspan="3" align="left"><br><a id="tier-8-linkable-tro"></a><em><samp>Tier&nbsp;8&nbsp;&#8209;&nbsp;LINKABLE&#8209;TRO</samp>&nbsp;&nbsp;not&nbsp;claimed</em></th></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><th align="left">Expectation</th><th align="left">Summary</th><th align="left">Status</th></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><td nowrap><em><samp>base-declared</samp></em></td><td><em>The <code>@context</code> includes an <code>@base</code></em></td><td><em>not&nbsp;claimed</em></td></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><td nowrap><em><samp>base-has-path</samp></em></td><td><em>The <code>@base</code> has a path with at least one path segment</em></td><td><em>not&nbsp;claimed</em></td></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><td nowrap><em><samp>base-host-lowercase</samp></em></td><td><em>The <code>@base</code> host is lowercase</em></td><td><em>not&nbsp;claimed</em></td></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><td nowrap><em><samp>base-host-ownable</samp></em></td><td><em>The <code>@base</code> host is a domain name the minter could hold, not a reserved or documentation name</em></td><td><em>not&nbsp;claimed</em></td></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><td nowrap><em><samp>node-ids-present</samp></em></td><td><em>Every node has an explicit <code>@id</code></em></td><td><em>not&nbsp;claimed</em></td></tr>
+<tr style="color: var(--vscode-descriptionForeground, #767676)"><td nowrap><em><samp>blank-node-ids-absent</samp></em></td><td><em>No <code>@id</code> is a blank node identifier</em></td><td><em>not&nbsp;claimed</em></td></tr>
+</tbody>
+</table>
+
+<a id="diagnostics"></a>
+
+## Diagnostics for the Unmet Expectation
+
+<a id="unmet-expectation-core-prefixes-pinned"></a>
+
+### Unmet expectation: core-prefixes-pinned
+
+Detailed expectation: The root @context maps trov to the namespace of a known TROV version, and rdf, rdfs and schema, where present, to their standard namespaces.
+
+Defined in version: `trace-0.2-rc1`
+
+Expectation unmet in 1 place:
+
+<table>
+<tbody>
+<tr><th align="left">Rule</th><td>the trov prefix maps to the namespace of a known version of TROV</td></tr>
+<tr><th align="left">Problem</th><td><code>https://w3id.org/trace/trov/0.1#</code> is not the allowed value</td></tr>
+<tr><th align="left">Found</th><td nowrap><samp>"https://w3id.org/trace/trov/0.1#"</samp></td></tr>
+<tr><th align="left">Where</th><td><samp>/<wbr>@context/<wbr>trov</samp></td></tr>
+</tbody>
+</table>
