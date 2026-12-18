@@ -1,7 +1,6 @@
 {
     "01-builtin-trs-declaration": {
         "target": [
-            { "tier": "STANDALONE-TRO", "version": "trace-2026-04-19" },
             { "tier": "DEFINES-TRS", "version": "trace-main" },
             { "tier": "DEFINES-TRS", "version": "trace-0.2-rc1" }
         ],
@@ -9,7 +8,6 @@
     },
     "02-readme-trs-declaration": {
         "target": [
-            { "tier": "STANDALONE-TRO", "version": "trace-2026-04-19" },
             { "tier": "DEFINES-TRS", "version": "trace-main" },
             { "tier": "DEFINES-TRS", "version": "trace-0.2-rc1" }
         ],
@@ -17,7 +15,6 @@
     },
     "03-readme-trs-declaration-signed": {
         "target": [
-            { "tier": "STANDALONE-TRO", "version": "trace-2026-04-19" },
             { "tier": "STANDALONE-TRO", "version": "trace-main" },
             { "tier": "STANDALONE-TRO", "version": "trace-0.2-rc1" }
         ],

@@ -17,7 +17,7 @@ ENV UV_PYTHON_INSTALL_DIR=/opt/uv/python UV_TOOL_DIR=/opt/uv/tools UV_TOOL_BIN_D
 # Install a pinned version of tro-utils so candidates change when the pin is moved. This line is
 # the one place the version is named: the workflows read it from here, and moving it is the whole
 # of a version bump, since CI remakes the candidates and the reports from it.
-ARG TRO_UTILS_VERSION=0.7.0
+ARG TRO_UTILS_VERSION=0.8.0rc1
 RUN UV_NO_CACHE=1 uv tool install --python 3.12 tro-utils==${TRO_UTILS_VERSION} && \
 	chmod -R a+rX /opt/uv
 
