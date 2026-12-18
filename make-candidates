@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 #
 # Make the candidate TRO declarations with tro-utils. Run from the repository directory.
+#
+# Stops at the first command that fails: tro-utils refusing a step leaves a declaration that is
+# still valid but describes less than this script says, and the checks would pass it as it is.
+
+set -euo pipefail
 
 # ---- Setup -------------------------------------------------------------------
 

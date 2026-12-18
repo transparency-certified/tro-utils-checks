@@ -3,7 +3,7 @@
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "schema": "https://schema.org/",
-    "trov": "https://w3id.org/trace/trov/0.1#"
+    "trov": "https://w3id.org/trace/trov/0.2#"
   },
   "@graph": [
     {
@@ -21,7 +21,7 @@
       "trov:createdWith": {
         "@type": "schema:SoftwareApplication",
         "schema:name": "tro-utils",
-        "schema:softwareVersion": "0.7.0"
+        "schema:softwareVersion": "0.8.0rc1"
       },
       "trov:hasArrangement": [
         {
@@ -227,7 +227,7 @@
               "@id": "trp/0/attribute/0",
               "@type": "trov:InternetAccessRecording",
               "trov:warrantedBy": {
-                "@id": "trov:CanRecordInternetAccess"
+                "@id": "http://127.0.0.1/capability/internet-access-recording"
               }
             }
           ],
@@ -260,7 +260,7 @@
               "@id": "trp/1/attribute/0",
               "@type": "trov:InternetIsolation",
               "trov:warrantedBy": {
-                "@id": "trov:CanProvideInternetIsolation"
+                "@id": "http://127.0.0.1/capability/internet-isolation"
               }
             }
           ],
@@ -270,7 +270,7 @@
           }
         }
       ],
-      "trov:vocabularyVersion": "0.1",
+      "trov:vocabularyVersion": "0.2",
       "trov:wasAssembledBy": {
         "@id": "http://127.0.0.1/",
         "@type": [
@@ -289,11 +289,11 @@
         "schema:url": "http://127.0.0.1/",
         "trov:hasCapability": [
           {
-            "@id": "trov:CanRecordInternetAccess",
+            "@id": "http://127.0.0.1/capability/internet-access-recording",
             "@type": "trov:CanRecordInternetAccess"
           },
           {
-            "@id": "trov:CanProvideInternetIsolation",
+            "@id": "http://127.0.0.1/capability/internet-isolation",
             "@type": "trov:CanProvideInternetIsolation"
           }
         ]

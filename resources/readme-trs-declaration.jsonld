@@ -3,11 +3,11 @@
   "rdfs:comment": "TRS that can monitor netowork accesses or provide Internet isolation",
   "trov:hasCapability": [
     {
-      "@id": "trov:CanRecordInternetAccess",
+      "@id": "http://127.0.0.1/capability/internet-access-recording",
       "@type": "trov:CanRecordInternetAccess"
     },
     {
-      "@id": "trov:CanProvideInternetIsolation",
+      "@id": "http://127.0.0.1/capability/internet-isolation",
       "@type": "trov:CanProvideInternetIsolation"
     }
   ],
